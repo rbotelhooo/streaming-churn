@@ -1,4 +1,4 @@
-grupo_risco,previsto_pct,real_pct
+risk_group,predicted_pct,actual_pct
 1,0.31,0.65
 2,0.61,1.48
 3,0.79,2.08

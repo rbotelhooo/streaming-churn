@@ -1,33 +1,70 @@
 #!/usr/bin/env python3
-"""Clear outputs from staged notebooks, so no customer data reaches GitHub.
+"""Stop the commit if a notebook output contains private information.
 
-Only the staged version is cleaned: the notebook on disk keeps its outputs.
-If a notebook cannot be cleaned, the commit is stopped.
+Checks the staged version of every notebook. Outputs are kept, but the text of
+an output must not contain a KKBox customer ID, a local path, an email or an
+error message. Encoded images are ignored, because their text can look like an ID.
+If a notebook cannot be read, the commit is stopped.
 """
 import json
+import re
 import subprocess
 import sys
 
+ENCODED_IMAGE = re.compile(r"data:image/[\w.+-]+;base64,[A-Za-z0-9+/=\s]+")
+COLOUR_CODE = re.compile(r"\x1b\[[0-9;]*m")
+CHECKS = {
+    "customer ID": re.compile(r"[A-Za-z0-9+/]{43}="),
+    "local path": re.compile(
+        r"/(?:Users|home|root|private|tmp|var/folders|Volumes)/|(?<!\w)~/\w|\b[A-Za-z]:\\+\w|file://"
+    ),
+    "email": re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"),
+    "error message": re.compile(r"Traceback \(most recent call last\)|^\w*(?:Error|Exception)\b.*:", re.M),
+}
 
-def git(*args, stdin=None):
-    return subprocess.run(
-        ["git", *args], input=stdin, stdout=subprocess.PIPE, check=True
-    ).stdout
+
+def git(*args):
+    return subprocess.run(["git", *args], stdout=subprocess.PIPE, check=True).stdout
 
 
-def clean(raw):
+def texts(value, kind=""):
+    """Yield every piece of text in an output, except encoded images."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        if all(isinstance(item, str) for item in value):
+            yield "".join(value)
+        else:
+            for item in value:
+                yield from texts(item)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if key.startswith("image/") and key != "image/svg+xml":
+                continue
+            yield key
+            yield from texts(item)
+
+
+def problems(raw):
     nb = json.loads(raw)
     if not isinstance(nb.get("cells"), list):
         raise ValueError("unsupported notebook format (no top-level cells)")
-    nb.get("metadata", {}).pop("widgets", None)  # saved widget state can hold data
-    for cell in nb["cells"]:
-        if cell.get("cell_type") == "code":
-            cell["outputs"] = []
-            cell["execution_count"] = None
-    return (json.dumps(nb, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
+    places = [("saved widgets", nb.get("metadata", {}).get("widgets", {}))]
+    for number, cell in enumerate(nb["cells"], 1):
+        for output in cell.get("outputs", []):
+            places.append((f"cell {number}", output))
+            if output.get("output_type") == "error":
+                yield f"cell {number}", "error message"
+    for place, content in places:
+        for text in texts(content):
+            text = COLOUR_CODE.sub("", ENCODED_IMAGE.sub("", text))
+            for name, pattern in CHECKS.items():
+                if pattern.search(text):
+                    yield place, name
 
 
 def main():
+    blocked = False
     staged = git("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=d", "-z")
     for name in staged.split(b"\0"):
         path = name.decode("utf-8", "surrogateescape")
@@ -35,18 +72,14 @@ def main():
             continue
         try:
             entry = git("--literal-pathspecs", "ls-files", "-s", "-z", "--", path)
-            mode, blob = entry.split()[:2]
-            raw = git("cat-file", "blob", blob.decode())
-            cleaned = clean(raw)
-            if cleaned != raw:
-                new = git("hash-object", "-w", "--stdin", stdin=cleaned).strip()
-                info = mode + b" " + new + b"\t" + name + b"\0"
-                git("update-index", "-z", "--index-info", stdin=info)
-                print(f"pre-commit: cleared outputs in {path}")
+            found = sorted(set(problems(git("cat-file", "blob", entry.split()[1].decode()))))
         except Exception as error:
-            print(f"pre-commit: could not clean {path}: {error}", file=sys.stderr)
-            return 1
-    return 0
+            found = [("notebook", f"could not be checked ({error})")]
+        for place, problem in found:
+            print(f"pre-commit: blocked, {path}, {place}: {problem}", file=sys.stderr)
+            blocked = True
+    return 1 if blocked else 0
 
 
-sys.exit(main())
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,5 @@
+month,model,log_loss,pr_auc,reached_5pct,precision_5pct,gain_points,gain_ci95
+February (validation),payments only,0.1495,0.4317,42.1,48.5,,
+February (validation),payments + listening,0.1457,0.4727,44.9,51.6,2.73,2.14 to 3.42
+March (second time),payments only,0.2011,0.5161,40.7,65.7,,
+March (second time),payments + listening,0.1998,0.5243,41.5,66.9,0.75,0.55 to 0.97

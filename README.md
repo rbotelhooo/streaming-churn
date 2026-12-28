@@ -4,7 +4,7 @@ A churn analysis of a music streaming service, using real data from KKBox: 21.5 
 
 **Short answer:** make a cheap offer to a small, well-chosen group. Contacting the 5% of customers with the highest predicted risk reaches 41% of the customers who leave. A simple rule reaches 26%. Offering a discount to everyone loses money in every scenario I tested.
 
-![Test results](reports/resultados_teste.png)
+![Test results](reports/test_results.png)
 
 The two-page report for a non-technical reader is in [reports/report.md](reports/report.md).
 
@@ -91,9 +91,9 @@ The data is not included. It comes from the [KKBox Churn Prediction Challenge](h
    pip install -r requirements.txt
    ```
    On a Mac, LightGBM also needs `brew install libomp`.
-3. Run `notebooks/01_explorar_dados.ipynb`, then `notebooks/02_modelo.ipynb`, then `notebooks/03_uso_da_app.ipynb`. The last part of the second notebook refuses to run the test again while the saved results exist in `reports/`.
+3. Run `notebooks/01_explore_data.ipynb`, then `notebooks/02_model.ipynb`, then `notebooks/03_listening_data.ipynb`. The last part of the second notebook refuses to run the test again while the saved results exist in `reports/`.
 
-Notebook outputs are cleared before each commit, so that no customer data is published.
+Notebook outputs show only totals and percentages. A check blocks any commit that contains customer data.
 
 ## Licence
 
