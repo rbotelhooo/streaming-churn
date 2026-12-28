@@ -1,0 +1,5 @@
+mes,modelo,log_loss,pr_auc,apanha_5pct,acerta_5pct,ganho_pontos,ganho_ic95
+fevereiro (validacao),so pagamentos,0.1495,0.4317,42.1,48.5,,
+fevereiro (validacao),pagamentos + uso,0.1457,0.4727,44.9,51.6,2.73,2.14 a 3.42
+marco (segunda vez),so pagamentos,0.2011,0.5161,40.7,65.7,,
+marco (segunda vez),pagamentos + uso,0.1998,0.5243,41.5,66.9,0.75,0.55 a 0.97

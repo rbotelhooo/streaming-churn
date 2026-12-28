@@ -1,0 +1,21 @@
+# Competition data: must never be shared
+data/
+*.duckdb
+*.parquet
+
+# Experiment tracking
+mlruns/
+mlflow.db
+
+# Secrets
+.env
+
+# Temporary files (DuckDB can write data here)
+.tmp/
+*.tmp
+
+# Local environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
