@@ -71,6 +71,7 @@ Two groups stand out among the February customers:
 ## Limitations
 
 - **One test month.** The intervals cover chance within March, not differences between months.
+- **Small changes between runs.** The order of the rows is not fixed, and a few ties between transactions are broken at random, so a full run can give slightly different numbers. With 5% of customers contacted, the model reached 43.2% and 42.1% of churners in two February splits, and 40.8% and 40.7% in two March runs.
 - **Late labels.** Knowing who left in February takes 30 more days, so a real system would have to train on an older month.
 - **Assumed costs.** The offer cost, its success rate and the margin are not in the data. They are assumptions, tested across scenarios.
 - **Simple customer value.** It assumes constant retention and measures revenue, not profit.
