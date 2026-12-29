@@ -1,0 +1,6 @@
+strategy,contacted,last_paid_zero,last_paid_zero_pct,their_churn_pct,share_of_reached_pct,mean_value_12m,value_zero_pct,their_profit,total_profit
+everyone,862158,2502,0.29,45.9,1.83,1256.3,21.4,64788,-18936887
+rule,108380,567,0.52,77.4,1.03,97.2,94.4,3198,1162431
+5% highest risk,43107,1442,3.35,60.2,3.17,1108.2,30.0,56217,2304581
+5% most value at risk,43107,1507,3.5,42.9,2.34,1599.9,0.0,65946,2495804
+only if worth it,35234,1300,3.69,45.8,2.42,1593.1,0.0,63645,2492255

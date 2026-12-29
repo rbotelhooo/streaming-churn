@@ -1,0 +1,18 @@
+month,model,metric,trained_with_them,trained_without_them
+March,all customers,customers,859656.0,859656.0
+March,all customers,actual_churn_pct,7.1502,7.1502
+March,rule,reached_5pct,28.3267,28.3267
+March,rule,precision_5pct,40.509,40.509
+March,rule,log_loss,0.1904,0.1909
+March,rule,pr_auc,0.3013,0.3013
+March,rule,predicted_churn_pct,5.6157,5.4761
+March,logistic,reached_5pct,42.9564,43.0442
+March,logistic,precision_5pct,61.4304,61.556
+March,logistic,log_loss,0.1815,0.1814
+March,logistic,pr_auc,0.5019,0.5011
+March,logistic,predicted_churn_pct,5.504,5.4664
+March,lightgbm,reached_5pct,44.118,44.2839
+March,lightgbm,precision_5pct,63.0915,63.3288
+March,lightgbm,log_loss,0.1752,0.1745
+March,lightgbm,pr_auc,0.5125,0.5171
+March,lightgbm,predicted_churn_pct,5.2661,5.2379

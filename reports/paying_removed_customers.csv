@@ -1,0 +1,5 @@
+set,group,customers,official_churners,churn_pct,share_of_churners_pct
+all removed,all,85025,13842,16.28,100.0
+all removed,still has access after 31 March,84825,13718,16.17,99.1
+all removed,access ended in March,200,124,62.0,0.9
+churners in published top 5%,all (fewer than 10 lost access in March),2925,2925,100.0,100.0

@@ -1,0 +1,13 @@
+month,plan_size,plan,customers,official_churners,churn_pct,share_of_churners_pct,auto_renew_pct,paid_before_pct,list_price_zero_pct
+February,under 30 days,all,1817,1014,55.81,2.08,0.2,67.6,99.8
+February,under 30 days,7 days,1686,939,55.69,1.93,0.0,68.3,100.0
+February,under 30 days,"other, under 30 days",131,75,57.25,0.15,3.1,58.8,96.9
+February,30 days or more,all,2196,811,36.93,1.66,94.9,49.1,5.1
+February,30 days or more,30 days,2125,751,35.34,1.54,98.0,49.6,2.0
+February,30 days or more,"other, 30 days or more",71,60,84.51,0.12,0.0,33.8,100.0
+March,under 30 days,all,322,232,72.05,0.37,0.9,84.5,99.1
+March,under 30 days,7 days,214,152,71.03,0.24,0.0,92.5,100.0
+March,under 30 days,"other, under 30 days",108,80,74.07,0.13,2.8,68.5,97.2
+March,30 days or more,all,2180,917,42.06,1.46,90.0,48.4,9.9
+March,30 days or more,30 days,1971,735,37.29,1.17,99.6,49.5,0.4
+March,30 days or more,"other, 30 days or more",209,182,87.08,0.29,0.0,38.3,99.5

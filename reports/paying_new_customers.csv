@@ -1,0 +1,4 @@
+new_customers_who_are,customers,official_churners,churn_pct,share_of_churners_pct,customers_pct
+last payment was zero,1448,824,56.91,2.73,1.88
+paying,75629,29365,38.83,97.27,98.12
+all new,77077,30189,39.17,100.0,100.0

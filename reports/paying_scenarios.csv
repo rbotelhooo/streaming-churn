@@ -1,0 +1,241 @@
+offer_cost_months,success_rate,strategy,contacted,profit,version
+0.1,0.05,everyone,176296,-1854096,published
+0.1,0.05,rule,22086,-91605,published
+0.1,0.05,5% highest risk,8814,45936,published
+0.1,0.05,5% most value at risk,8814,46719,published
+0.1,0.05,only if worth it,5170,57310,published
+0.1,0.1,everyone,176296,-1599963,published
+0.1,0.1,rule,22086,51487,published
+0.1,0.1,5% highest risk,8814,155198,published
+0.1,0.1,5% most value at risk,8814,160380,published
+0.1,0.1,only if worth it,9177,161525,published
+0.1,0.2,everyone,176296,-1091698,published
+0.1,0.2,rule,22086,337671,published
+0.1,0.2,5% highest risk,8814,373724,published
+0.1,0.2,5% most value at risk,8814,387702,published
+0.1,0.2,only if worth it,18327,418475,published
+0.1,0.3,everyone,176296,-583433,published
+0.1,0.3,rule,22086,623855,published
+0.1,0.3,5% highest risk,8814,592250,published
+0.1,0.3,5% most value at risk,8814,615024,published
+0.1,0.3,only if worth it,25945,732552,published
+0.25,0.05,everyone,176296,-5027037,published
+0.25,0.05,rule,22086,-451035,published
+0.25,0.05,5% highest risk,8814,-53498,published
+0.25,0.05,5% most value at risk,8814,-58131,published
+0.25,0.05,only if worth it,2568,22177,published
+0.25,0.1,everyone,176296,-4783505,published
+0.25,0.1,rule,22086,-315327,published
+0.25,0.1,5% highest risk,8814,51323,published
+0.25,0.1,5% most value at risk,8814,51092,published
+0.25,0.1,only if worth it,4466,94300,published
+0.25,0.2,everyone,176296,-4296440,published
+0.25,0.2,rule,22086,-43911,published
+0.25,0.2,5% highest risk,8814,260963,published
+0.25,0.2,5% most value at risk,8814,269538,published
+0.25,0.2,only if worth it,7299,274171,published
+0.25,0.3,everyone,176296,-3809375,published
+0.25,0.3,rule,22086,227504,published
+0.25,0.3,5% highest risk,8814,470603,published
+0.25,0.3,5% most value at risk,8814,487984,published
+0.25,0.3,only if worth it,9748,494243,published
+0.5,0.05,everyone,176296,-10315274,published
+0.5,0.05,rule,22086,-1050084,published
+0.5,0.05,5% highest risk,8814,-219220,published
+0.5,0.05,5% most value at risk,8814,-232881,published
+0.5,0.05,only if worth it,493,3393,published
+0.5,0.1,everyone,176296,-10089408,published
+0.5,0.1,rule,22086,-926684,published
+0.5,0.1,5% highest risk,8814,-121804,published
+0.5,0.1,5% most value at risk,8814,-131055,published
+0.5,0.1,only if worth it,2432,40000,published
+0.5,0.2,everyone,176296,-9637676,published
+0.5,0.2,rule,22086,-679882,published
+0.5,0.2,5% highest risk,8814,73028,published
+0.5,0.2,5% most value at risk,8814,72598,published
+0.5,0.2,only if worth it,4302,173147,published
+0.5,0.3,everyone,176296,-9185944,published
+0.5,0.3,rule,22086,-433081,published
+0.5,0.3,5% highest risk,8814,267859,published
+0.5,0.3,5% most value at risk,8814,276251,published
+0.5,0.3,only if worth it,5181,333331,published
+1.0,0.05,everyone,176296,-20891746,published
+1.0,0.05,rule,22086,-2248183,published
+1.0,0.05,5% highest risk,8814,-550664,published
+1.0,0.05,5% most value at risk,8814,-582382,published
+1.0,0.05,only if worth it,38,923,published
+1.0,0.1,everyone,176296,-20701213,published
+1.0,0.1,rule,22086,-2149397,published
+1.0,0.1,5% highest risk,8814,-468057,published
+1.0,0.1,5% most value at risk,8814,-495349,published
+1.0,0.1,only if worth it,373,4380,published
+1.0,0.2,everyone,176296,-20320147,published
+1.0,0.2,rule,22086,-1951825,published
+1.0,0.2,5% highest risk,8814,-302843,published
+1.0,0.2,5% most value at risk,8814,-321282,published
+1.0,0.2,only if worth it,2139,61837,published
+1.0,0.3,everyone,176296,-19939081,published
+1.0,0.3,rule,22086,-1754253,published
+1.0,0.3,5% highest risk,8814,-137629,published
+1.0,0.3,5% most value at risk,8814,-147215,published
+1.0,0.3,only if worth it,3189,164584,published
+0.1,0.05,everyone,175896,-1862952,corrected
+0.1,0.05,rule,21711,-99196,corrected
+0.1,0.05,5% highest risk,8794,33794,corrected
+0.1,0.05,5% most value at risk,8794,33971,corrected
+0.1,0.05,only if worth it,4749,47591,corrected
+0.1,0.1,everyone,175896,-1620101,corrected
+0.1,0.1,rule,21711,34961,corrected
+0.1,0.1,5% highest risk,8794,134558,corrected
+0.1,0.1,5% most value at risk,8794,138541,corrected
+0.1,0.1,only if worth it,8889,139791,corrected
+0.1,0.2,everyone,175896,-1134400,corrected
+0.1,0.2,rule,21711,303275,corrected
+0.1,0.2,5% highest risk,8794,336087,corrected
+0.1,0.2,5% most value at risk,8794,347682,corrected
+0.1,0.2,only if worth it,17999,378611,corrected
+0.1,0.3,everyone,175896,-648698,corrected
+0.1,0.3,rule,21711,571589,corrected
+0.1,0.3,5% highest risk,8794,537617,corrected
+0.1,0.3,5% most value at risk,8794,556823,corrected
+0.1,0.3,only if worth it,25722,679045,corrected
+0.25,0.05,everyone,175896,-5031883,corrected
+0.25,0.05,rule,21711,-456305,corrected
+0.25,0.05,5% highest risk,8794,-70915,corrected
+0.25,0.05,5% most value at risk,8794,-76144,corrected
+0.25,0.05,only if worth it,2229,15129,corrected
+0.25,0.1,everyone,175896,-4799259,corrected
+0.25,0.1,rule,21711,-329227,corrected
+0.25,0.1,5% highest risk,8794,25597,corrected
+0.25,0.1,5% most value at risk,8794,24211,corrected
+0.25,0.1,only if worth it,4055,76466,corrected
+0.25,0.2,everyone,175896,-4334012,corrected
+0.25,0.2,rule,21711,-75070,corrected
+0.25,0.2,5% highest risk,8794,218620,corrected
+0.25,0.2,5% most value at risk,8794,224921,corrected
+0.25,0.2,only if worth it,7053,235225,corrected
+0.25,0.3,everyone,175896,-3868764,corrected
+0.25,0.3,rule,21711,179087,corrected
+0.25,0.3,5% highest risk,8794,411643,corrected
+0.25,0.3,5% most value at risk,8794,425631,corrected
+0.25,0.3,only if worth it,9414,429267,corrected
+0.5,0.05,everyone,175896,-10313435,corrected
+0.5,0.05,rule,21711,-1051486,corrected
+0.5,0.05,5% highest risk,8794,-245430,corrected
+0.5,0.05,5% most value at risk,8794,-259669,corrected
+0.5,0.05,only if worth it,349,2380,corrected
+0.5,0.1,everyone,175896,-10097857,corrected
+0.5,0.1,rule,21711,-936205,corrected
+0.5,0.1,5% highest risk,8794,-156006,corrected
+0.5,0.1,5% most value at risk,8794,-166340,corrected
+0.5,0.1,only if worth it,2106,26733,corrected
+0.5,0.2,everyone,175896,-9666699,corrected
+0.5,0.2,rule,21711,-705644,corrected
+0.5,0.2,5% highest risk,8794,22841,corrected
+0.5,0.2,5% most value at risk,8794,20319,corrected
+0.5,0.2,only if worth it,3877,140322,corrected
+0.5,0.3,everyone,175896,-9235541,corrected
+0.5,0.3,rule,21711,-475084,corrected
+0.5,0.3,5% highest risk,8794,201688,corrected
+0.5,0.3,5% most value at risk,8794,206978,corrected
+0.5,0.3,only if worth it,4748,278966,corrected
+1.0,0.05,everyone,175896,-20876540,corrected
+1.0,0.05,rule,21711,-2241848,corrected
+1.0,0.05,5% highest risk,8794,-594459,corrected
+1.0,0.05,5% most value at risk,8794,-626719,corrected
+1.0,0.05,only if worth it,42,-69,corrected
+1.0,0.1,everyone,175896,-20695051,corrected
+1.0,0.1,rule,21711,-2150163,corrected
+1.0,0.1,5% highest risk,8794,-519212,corrected
+1.0,0.1,5% most value at risk,8794,-547441,corrected
+1.0,0.1,only if worth it,261,4291,corrected
+1.0,0.2,everyone,175896,-20332072,corrected
+1.0,0.2,rule,21711,-1966793,corrected
+1.0,0.2,5% highest risk,8794,-368717,corrected
+1.0,0.2,5% most value at risk,8794,-388884,corrected
+1.0,0.2,only if worth it,1812,36805,corrected
+1.0,0.3,everyone,175896,-19969094,corrected
+1.0,0.3,rule,21711,-1783424,corrected
+1.0,0.3,5% highest risk,8794,-218222,corrected
+1.0,0.3,5% most value at risk,8794,-230328,corrected
+1.0,0.3,only if worth it,2799,126526,corrected
+0.1,0.05,everyone,175093,-1858605,paying_only
+0.1,0.05,rule,21235,-97173,paying_only
+0.1,0.05,5% highest risk,8754,31855,paying_only
+0.1,0.05,5% most value at risk,8754,33171,paying_only
+0.1,0.05,only if worth it,4647,45055,paying_only
+0.1,0.1,everyone,175093,-1615592,paying_only
+0.1,0.1,rule,21235,38561,paying_only
+0.1,0.1,5% highest risk,8754,133197,paying_only
+0.1,0.1,5% most value at risk,8754,136587,paying_only
+0.1,0.1,only if worth it,8563,137891,paying_only
+0.1,0.2,everyone,175093,-1129566,paying_only
+0.1,0.2,rule,21235,310029,paying_only
+0.1,0.2,5% highest risk,8754,335881,paying_only
+0.1,0.2,5% most value at risk,8754,343419,paying_only
+0.1,0.2,only if worth it,18077,366282,paying_only
+0.1,0.3,everyone,175093,-643540,paying_only
+0.1,0.3,rule,21235,581498,paying_only
+0.1,0.3,5% highest risk,8754,538564,paying_only
+0.1,0.3,5% most value at risk,8754,550250,paying_only
+0.1,0.3,only if worth it,24873,649140,paying_only
+0.25,0.05,everyone,175093,-5021132,paying_only
+0.25,0.05,rule,21235,-453542,paying_only
+0.25,0.05,5% highest risk,8754,-76706,paying_only
+0.25,0.05,5% most value at risk,8754,-76435,paying_only
+0.25,0.05,only if worth it,2217,14736,paying_only
+0.25,0.1,everyone,175093,-4788217,paying_only
+0.25,0.1,rule,21235,-324815,paying_only
+0.25,0.1,5% highest risk,8754,20306,paying_only
+0.25,0.1,5% most value at risk,8754,22740,paying_only
+0.25,0.1,only if worth it,3967,72316,paying_only
+0.25,0.2,everyone,175093,-4322389,paying_only
+0.25,0.2,rule,21235,-67362,paying_only
+0.25,0.2,5% highest risk,8754,214330,paying_only
+0.25,0.2,5% most value at risk,8754,221092,paying_only
+0.25,0.2,only if worth it,6748,226150,paying_only
+0.25,0.3,everyone,175093,-3856560,paying_only
+0.25,0.3,rule,21235,190091,paying_only
+0.25,0.3,5% highest risk,8754,408353,paying_only
+0.25,0.3,5% most value at risk,8754,419443,paying_only
+0.25,0.3,only if worth it,9186,423714,paying_only
+0.5,0.05,everyone,175093,-10292009,paying_only
+0.5,0.05,rule,21235,-1047490,paying_only
+0.5,0.05,5% highest risk,8754,-257640,paying_only
+0.5,0.05,5% most value at risk,8754,-259113,paying_only
+0.5,0.05,only if worth it,310,1259,paying_only
+0.5,0.1,everyone,175093,-10075926,paying_only
+0.5,0.1,rule,21235,-930442,paying_only
+0.5,0.1,5% highest risk,8754,-167845,paying_only
+0.5,0.1,5% most value at risk,8754,-167004,paying_only
+0.5,0.1,only if worth it,2096,25800,paying_only
+0.5,0.2,everyone,175093,-9643760,paying_only
+0.5,0.2,rule,21235,-696348,paying_only
+0.5,0.2,5% highest risk,8754,11745,paying_only
+0.5,0.2,5% most value at risk,8754,17213,paying_only
+0.5,0.2,only if worth it,3800,133081,paying_only
+0.5,0.3,everyone,175093,-9211593,paying_only
+0.5,0.3,rule,21235,-462253,paying_only
+0.5,0.3,5% highest risk,8754,191335,paying_only
+0.5,0.3,5% most value at risk,8754,201430,paying_only
+0.5,0.3,only if worth it,4669,265743,paying_only
+1.0,0.05,everyone,175093,-20833764,paying_only
+1.0,0.05,rule,21235,-2235385,paying_only
+1.0,0.05,5% highest risk,8754,-619509,paying_only
+1.0,0.05,5% most value at risk,8754,-624468,paying_only
+1.0,0.05,only if worth it,28,-623,paying_only
+1.0,0.1,everyone,175093,-20651344,paying_only
+1.0,0.1,rule,21235,-2141697,paying_only
+1.0,0.1,5% highest risk,8754,-544147,paying_only
+1.0,0.1,5% most value at risk,8754,-546493,paying_only
+1.0,0.1,only if worth it,222,1977,paying_only
+1.0,0.2,everyone,175093,-20286502,paying_only
+1.0,0.2,rule,21235,-1954319,paying_only
+1.0,0.2,5% highest risk,8754,-393424,paying_only
+1.0,0.2,5% most value at risk,8754,-390544,paying_only
+1.0,0.2,only if worth it,1886,34795,paying_only
+1.0,0.3,everyone,175093,-19921660,paying_only
+1.0,0.3,rule,21235,-1766942,paying_only
+1.0,0.3,5% highest risk,8754,-242702,paying_only
+1.0,0.3,5% most value at risk,8754,-234594,paying_only
+1.0,0.3,only if worth it,2769,117125,paying_only
