@@ -1,0 +1,25 @@
+model,saved_customer_stays,strategy,contacted,profit,profit_per_contact,chosen
+lightgbm,1 month,5% highest risk,124321,-2659910,-21.4,
+lightgbm,1 month,5% most value at risk,124321,-2771664,-22.29,
+lightgbm,1 month,only if worth it,122,541,4.43,chosen
+lightgbm,2 months,5% highest risk,124321,-1979225,-15.92,
+lightgbm,2 months,5% most value at risk,124321,-2087101,-16.79,
+lightgbm,2 months,only if worth it,5055,25629,5.07,chosen
+lightgbm,3 months,5% highest risk,124321,-1298541,-10.45,
+lightgbm,3 months,5% most value at risk,124321,-1402538,-11.28,
+lightgbm,3 months,only if worth it,11305,97985,8.67,chosen
+lightgbm,12-month value,5% highest risk,124321,1667941,13.42,
+lightgbm,12-month value,5% most value at risk,124321,1821048,14.65,
+lightgbm,12-month value,only if worth it,81803,2115016,25.85,chosen
+logistic,1 month,5% highest risk,124321,-2896343,-23.3,
+logistic,1 month,5% most value at risk,124321,-2993974,-24.08,
+logistic,1 month,only if worth it,142,-411,-2.89,chosen
+logistic,2 months,5% highest risk,124321,-2261759,-18.19,
+logistic,2 months,5% most value at risk,124321,-2358306,-18.97,
+logistic,2 months,only if worth it,6863,1789,0.26,chosen
+logistic,3 months,5% highest risk,124321,-1627174,-13.09,
+logistic,3 months,5% most value at risk,124321,-1722637,-13.86,
+logistic,3 months,only if worth it,11485,64047,5.58,chosen
+logistic,12-month value,5% highest risk,124321,1236892,9.95,
+logistic,12-month value,5% most value at risk,124321,1267469,10.2,
+logistic,12-month value,only if worth it,56085,1907567,34.01,chosen

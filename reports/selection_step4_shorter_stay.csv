@@ -1,0 +1,19 @@
+model,strategy,planned,real,contacted,profit,profit_per_contact,chosen
+lightgbm,5% highest risk,3 months,1 month,124321,-2659909,-21.4,
+lightgbm,5% highest risk,3 months,2 months,124321,-1979225,-15.92,
+lightgbm,5% highest risk,3 months,3 months,124321,-1298541,-10.45,
+lightgbm,5% most value at risk,3 months,1 month,124321,-2771664,-22.29,
+lightgbm,5% most value at risk,3 months,2 months,124321,-2087101,-16.79,
+lightgbm,5% most value at risk,3 months,3 months,124321,-1402538,-11.28,
+lightgbm,only if worth it,3 months,1 month,11305,-110163,-9.74,chosen
+lightgbm,only if worth it,3 months,2 months,11305,-6089,-0.54,chosen
+lightgbm,only if worth it,3 months,3 months,11305,97986,8.67,chosen
+logistic,5% highest risk,3 months,1 month,124321,-2896343,-23.3,
+logistic,5% highest risk,3 months,2 months,124321,-2261759,-18.19,
+logistic,5% highest risk,3 months,3 months,124321,-1627174,-13.09,
+logistic,5% most value at risk,3 months,1 month,124321,-2993974,-24.08,
+logistic,5% most value at risk,3 months,2 months,124321,-2358306,-18.97,
+logistic,5% most value at risk,3 months,3 months,124321,-1722638,-13.86,
+logistic,only if worth it,3 months,1 month,11485,-135237,-11.78,chosen
+logistic,only if worth it,3 months,2 months,11485,-35595,-3.1,chosen
+logistic,only if worth it,3 months,3 months,11485,64048,5.58,chosen

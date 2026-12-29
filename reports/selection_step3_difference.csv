@@ -1,0 +1,4 @@
+month,more_reached,more_reached_ci95,log_loss_change_pct,log_loss_change_ci95,better_on_both
+2016-09,3.22,2.90 to 3.56,-0.38,-0.60 to -0.17,yes
+2016-10,3.68,3.30 to 3.98,-3.62,-3.83 to -3.43,yes
+2016-11,3.09,2.74 to 3.48,-3.27,-3.45 to -3.11,yes

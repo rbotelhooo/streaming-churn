@@ -1,0 +1,73 @@
+model,month,saved_customer_stays,strategy,contacted,profit,profit_per_contact
+lightgbm,2016-09,1 month,5% highest risk,40974,-867676,-21.18
+lightgbm,2016-09,1 month,5% most value at risk,40974,-906499,-22.12
+lightgbm,2016-09,1 month,only if worth it,36,261,7.25
+lightgbm,2016-09,2 months,5% highest risk,40974,-638898,-15.59
+lightgbm,2016-09,2 months,5% most value at risk,40974,-677338,-16.53
+lightgbm,2016-09,2 months,only if worth it,2114,10899,5.16
+lightgbm,2016-09,3 months,5% highest risk,40974,-410120,-10.01
+lightgbm,2016-09,3 months,5% most value at risk,40974,-448177,-10.94
+lightgbm,2016-09,3 months,only if worth it,3887,39766,10.23
+lightgbm,2016-09,12-month value,5% highest risk,40974,551065,13.45
+lightgbm,2016-09,12-month value,5% most value at risk,40974,603193,14.72
+lightgbm,2016-09,12-month value,only if worth it,27237,701160,25.74
+lightgbm,2016-10,1 month,5% highest risk,41569,-887969,-21.36
+lightgbm,2016-10,1 month,5% most value at risk,41569,-924837,-22.25
+lightgbm,2016-10,1 month,only if worth it,38,192,5.05
+lightgbm,2016-10,2 months,5% highest risk,41569,-659281,-15.86
+lightgbm,2016-10,2 months,5% most value at risk,41569,-694697,-16.71
+lightgbm,2016-10,2 months,only if worth it,1593,7483,4.7
+lightgbm,2016-10,3 months,5% highest risk,41569,-430594,-10.36
+lightgbm,2016-10,3 months,5% most value at risk,41569,-464557,-11.18
+lightgbm,2016-10,3 months,only if worth it,4555,33538,7.36
+lightgbm,2016-10,12-month value,5% highest risk,41569,583910,14.05
+lightgbm,2016-10,12-month value,5% most value at risk,41569,634260,15.26
+lightgbm,2016-10,12-month value,only if worth it,28863,718672,24.9
+lightgbm,2016-11,1 month,5% highest risk,41778,-904265,-21.64
+lightgbm,2016-11,1 month,5% most value at risk,41778,-940328,-22.51
+lightgbm,2016-11,1 month,only if worth it,48,88,1.83
+lightgbm,2016-11,2 months,5% highest risk,41778,-681046,-16.3
+lightgbm,2016-11,2 months,5% most value at risk,41778,-715066,-17.12
+lightgbm,2016-11,2 months,only if worth it,1348,7247,5.38
+lightgbm,2016-11,3 months,5% highest risk,41778,-457827,-10.96
+lightgbm,2016-11,3 months,5% most value at risk,41778,-489804,-11.72
+lightgbm,2016-11,3 months,only if worth it,2863,24681,8.62
+lightgbm,2016-11,12-month value,5% highest risk,41778,532966,12.76
+lightgbm,2016-11,12-month value,5% most value at risk,41778,583595,13.97
+lightgbm,2016-11,12-month value,only if worth it,25703,695184,27.05
+logistic,2016-09,1 month,5% highest risk,40974,-942073,-22.99
+logistic,2016-09,1 month,5% most value at risk,40974,-972176,-23.73
+logistic,2016-09,1 month,only if worth it,54,-21,-0.39
+logistic,2016-09,2 months,5% highest risk,40974,-729328,-17.8
+logistic,2016-09,2 months,5% most value at risk,40974,-758940,-18.52
+logistic,2016-09,2 months,only if worth it,2337,2284,0.98
+logistic,2016-09,3 months,5% highest risk,40974,-516582,-12.61
+logistic,2016-09,3 months,5% most value at risk,40974,-545703,-13.32
+logistic,2016-09,3 months,only if worth it,3570,20515,5.75
+logistic,2016-09,12-month value,5% highest risk,40974,413007,10.08
+logistic,2016-09,12-month value,5% most value at risk,40974,421818,10.29
+logistic,2016-09,12-month value,only if worth it,18079,614987,34.02
+logistic,2016-10,1 month,5% highest risk,41569,-968361,-23.3
+logistic,2016-10,1 month,5% most value at risk,41569,-999753,-24.05
+logistic,2016-10,1 month,only if worth it,48,-186,-3.87
+logistic,2016-10,2 months,5% highest risk,41569,-757511,-18.22
+logistic,2016-10,2 months,5% most value at risk,41569,-787956,-18.96
+logistic,2016-10,2 months,only if worth it,2510,-1028,-0.41
+logistic,2016-10,3 months,5% highest risk,41569,-546660,-13.15
+logistic,2016-10,3 months,5% most value at risk,41569,-576160,-13.86
+logistic,2016-10,3 months,only if worth it,4072,20268,4.98
+logistic,2016-10,12-month value,5% highest risk,41569,435113,10.47
+logistic,2016-10,12-month value,5% most value at risk,41569,450800,10.84
+logistic,2016-10,12-month value,only if worth it,19383,655025,33.79
+logistic,2016-11,1 month,5% highest risk,41778,-985909,-23.6
+logistic,2016-11,1 month,5% most value at risk,41778,-1022045,-24.46
+logistic,2016-11,1 month,only if worth it,40,-204,-5.1
+logistic,2016-11,2 months,5% highest risk,41778,-774920,-18.55
+logistic,2016-11,2 months,5% most value at risk,41778,-811410,-19.42
+logistic,2016-11,2 months,only if worth it,2016,533,0.26
+logistic,2016-11,3 months,5% highest risk,41778,-563932,-13.5
+logistic,2016-11,3 months,5% most value at risk,41778,-600774,-14.38
+logistic,2016-11,3 months,only if worth it,3843,23264,6.05
+logistic,2016-11,12-month value,5% highest risk,41778,388772,9.31
+logistic,2016-11,12-month value,5% most value at risk,41778,394851,9.45
+logistic,2016-11,12-month value,only if worth it,18623,637555,34.23
