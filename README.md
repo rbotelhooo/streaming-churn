@@ -83,6 +83,7 @@ The data is not included, because the competition rules do not allow sharing it.
    On a Mac, LightGBM also needs `brew install libomp`.
 3. Run the notebooks in order. The tests in notebooks 02 and 08 stop on purpose if their results are already saved. To repeat them in your own copy, first remove `reports/test_metrics.csv` and `reports/final_conditions.csv`.
 4. To draw the chart again, run `python scripts/plot_final_results.py`. It reads only totals.
+5. To test the shared code with invented customers, run `python -m unittest discover tests`.
 
 Notebook outputs show only totals. To turn on the check that blocks commits with customer data, run `git config core.hooksPath .githooks`.
 
