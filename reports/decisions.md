@@ -1,4 +1,8 @@
-# Decisions made before opening the March test set
+# Decisions
+
+## 1. Before the first March test
+
+Kept as I wrote it. Sections 2 and 3 explain what was wrong.
 
 - Population: active subscriptions that end in the following month.
 - Features: only transactions up to the cutoff date. Age and gender are not used.
@@ -7,3 +11,84 @@
 - Main metric: share of churners reached when contacting the 5% with the highest risk.
 - Base scenario: the offer costs 25% of a monthly payment, convinces 20% of churners, margin is 50%. These three values are assumptions.
 - The test runs once. Nothing changes after seeing it.
+
+## 2. What I found wrong (28 December 2026)
+
+I took most of these decisions on 28 December and wrote them down on 29 December.
+
+- **The March test had the wrong customers.** 85,025 of them had already paid beyond March. One transaction file leaves out payments that end after 31 March. I now use both files and report both results. This means I used March again after seeing it, so the corrected result is not a clean test.
+- **Removing them is right.** KKBox labels 16% of them as churn, but 99.1% of those still had access after 31 March. I do not know why KKBox counts them.
+- **The training was not realistic.** I trained on February to predict March, but on 1 March nobody knows yet who left in February.
+- **A sentence in the report is no longer true.** The report says that contacting only customers where it is expected to pay never lost money. That was true with the first numbers. After the correction it loses a small amount in 1 of the 16 cost scenarios.
+- **The recommendation did not follow the report's own numbers.** The report values a saved customer over 12 months. With that value, contacting by value at risk made more profit than contacting by highest risk, which is what I recommended.
+
+## 3. How I define churn (28 December 2026)
+
+I needed labels for more months, so I built my own and compared them with the official ones for February.
+
+- **First try, rejected.** 98.8% of labels matched, above the 98% limit I had set. The limit was wrong: with 4.5% churn, high agreement hides missed churners. I missed 27% of them.
+- **A suspicion I dropped.** I thought the official labels were wrong because some February payments are only in the second file. KKBox had labelled 71% of those customers as renewed, so this was not the main cause.
+- **What my first rule missed.** Customers who paid, cancelled and never came back counted as renewed. KKBox labels 96% of them as churn, and I agree.
+
+**Final rule:** a customer whose subscription ends in a month has churned if they have no access at the end of that month and do not pay within 30 days after it ended.
+
+- Day 30 is still in time. The KKBox page says "within 30 days", and only 8% of customers who paid on day 30 are official churners.
+- A payment of zero is not a renewal. 84% of the labels this changes are official churners.
+- If a cancellation gives an end date before the cancellation itself, I use the day of the cancellation.
+
+**Who is in the list:** customers whose subscription, as known on the first day of the month, ends in that month.
+
+- Customers who already renewed are out. They have no decision to make in that month.
+- Customers whose last payment was zero are out in every month. I decided this before seeing the effect on the model. I had already seen that one group of them, payment method 35, had churn of up to 96% in some months.
+
+**How close it is to KKBox:** among customers in both lists, my rule finds 80% of the official churners, and KKBox agrees with 99% of the churners I find. My list leaves out some customers that KKBox includes. Counting them, I find 61.5% of all official churners. I measured these three values before removing customers whose last payment was zero, so the last one is a little lower for the final list.
+
+**Months:** July 2016 to February 2017. I start in July because payment method 39 had an unexplained jump in churn between March and June 2016.
+
+## 4. Choosing the model (29 December 2026)
+
+I compared options on September, October and November 2016 only.
+
+- **Training months:** only months whose churn was already known on the prediction date. That means 30 days after the last subscription in the month ended.
+- **More months help very little:** the average log loss is 0.15% better in October and November. September had only one month to train on. I use all months because that was the rule I set before.
+- **Model:** LightGBM with 15 leaves, at least 100 customers per leaf, 200 trees and a learning rate of 0.05. It is the simplest option within 1% of the best average log loss. The gain over the first settings is small, 0.7%.
+- **Comparison model:** logistic regression with C = 0.01. LightGBM found 3.1 to 3.7 points more churners in all three months.
+- **Features:** the same as in the first version. No listening data.
+- **Same result every time:** duplicates removed, fixed row order and fixed seeds. When customers have the same score in the simple rule, I use the average.
+
+**Who to contact:** only customers with a positive expected profit, assuming a saved customer stays 3 more months. I chose the option with the highest total profit in that case.
+
+| If a saved customer stays | Top 5% by risk | Top 5% by value at risk | Only positive expected profit |
+|---|---|---|---|
+| 3 months, total of the three months (NTD) | -1,298,541 | -1,402,538 | +97,985 |
+
+This rule contacts far fewer than 5% of customers, so it also reaches far fewer churners. I report the two results separately.
+
+## 5. Final test, decided before running it (29 December 2026)
+
+| Test month | Trained on |
+|---|---|
+| December 2016 | July to October 2016 |
+| January 2017 | July to November 2016 |
+| February 2017 | July to December 2016 |
+
+The test is run once. I do not change the model or the rules after seeing it.
+
+**The test passes if all three are true:**
+
+1. In each of the three months, LightGBM finds more churners in the top 5% than both the simple rule and logistic regression.
+2. In each of the three months, the average predicted churn is within 20% of the real churn. For example, if real churn is 5%, the prediction must be between 4% and 6%.
+3. The total profit of the contact rule over the three months is above zero, if a saved customer stays 3 months.
+
+**What I expect:** December will be the weakest month, because churn among customers with automatic renewal was about twice the usual level.
+
+**What I had already seen:** the churn rates of all test months, and earlier model results for February and March. No model had been tested on December or January.
+
+**March 2017** is reported separately and does not count for the decision. It uses the official KKBox labels, which follow a different definition, and the model is trained on July to December 2016.
+
+## 6. What this data cannot answer
+
+- Whether the offer convinces anyone. The 20% is an assumption.
+- How long a saved customer stays. The profit changes a lot with this and with the share of customers the offer convinces.
+
+Only an experiment with a control group can answer these two questions.

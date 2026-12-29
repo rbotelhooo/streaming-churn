@@ -1,5 +1,7 @@
 # Which subscribers are we losing, and who should we act on first?
 
+> **Notice:** the March results below include customers who had already renewed. A corrected analysis is in progress. The details are in [reports/decisions.md](reports/decisions.md).
+
 A churn analysis of a music streaming service, using real data from KKBox: 21.5 million transactions and close to one million customers a month.
 
 **Short answer:** make a cheap offer to a small, well-chosen group. Contacting the 5% of customers with the highest predicted risk reaches 41% of the customers who leave. A simple rule reaches 26%. Offering a discount to everyone loses money in every scenario I tested.
