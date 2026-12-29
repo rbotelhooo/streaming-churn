@@ -6,7 +6,7 @@ This file compares the churn rule of this project with the KKBox documentation o
 - **Every statement about the script is not verified.** The script file was never read. The statements come from a copy of its text, pasted from the Kaggle page. In that copy, the 30-day limit is `val lateRenewals = renewals.filter(col("gap") >= 30)`.
 - The page was also read as pasted text.
 - "New rule" is the last version of `label_month` in notebook 04. Letters A to L are the checks at the end of that notebook.
-- Cells are counted from 1.
+- Cells are counted from 1. In notebooks 01 to 03, the note at the top is not counted.
 
 | Condition | What Kaggle says | What we do | Evidence | Verdict |
 |---|---|---|---|---|
