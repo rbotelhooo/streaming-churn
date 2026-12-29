@@ -30,7 +30,7 @@ My first version tested the model on March 2017 only. It had two mistakes, and I
 - **Churn:** the customer has no access at the end of the month and does not pay within 30 days after access ended.
 - **Model:** LightGBM, with 15 features from payments and the customer profile. I compared it with logistic regression and with a simple rule: the churn rate by automatic renewal and last cancellation.
 - **Choosing the settings:** only on September, October and November 2016.
-- **Final test:** December 2016, January 2017 and February 2017. For each month, I trained only on earlier months whose churn was already known on its first day. I published the conditions before I ran the test, and [the commit history](https://github.com/rbotelhooo/streaming-churn/commit/fad480b4e643e78bb06cbc2ad47c4bb5aa81bed4) shows it. December and January were new to me. No model had been tested on them, but I had already seen their churn rates. I had already used February in my first version.
+- **Final test:** December 2016, January 2017 and February 2017. For each month, I trained only on earlier months whose churn was already known on its first day. I published the conditions before I ran the test, and [the commit history](https://github.com/rbotelhooo/streaming-churn/commit/fad480b4e643e78bb06cbc2ad47c4bb5aa81bed4) shows it. No model had been tested on December or January before, but I had already seen their churn rates. I had already used February in my first version.
 
 | Condition, set before the test | December | January | February | Result |
 |---|---|---|---|---|

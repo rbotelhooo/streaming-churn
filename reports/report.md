@@ -23,7 +23,7 @@
 
 ## Does an offer pay?
 
-I assumed that the offer costs 25% of a monthly payment, convinces 20% of the churners, and that the margin is 50%. The answer then depends on how long a saved customer stays. There are two different ways to choose who gets it. The small group, on the right, was chosen assuming that a saved customer stays 3 months.
+I assumed that the offer costs 25% of a monthly payment, convinces 20% of the churners, and that the margin is 50%. I also assumed that churners who refuse the offer cost nothing, because they do not use the discount. The answer then depends on how long a saved customer stays. There are two different ways to choose who gets it. The small group, on the right, was chosen assuming that a saved customer stays 3 months.
 
 | | The 5% with the highest risk | Only customers with a positive expected profit |
 |---|---|---|
