@@ -6,7 +6,7 @@ I studied churn in a music streaming service, with real data from KKBox. I built
 
 - **The model finds more churners than a simple rule.** Over three test months, contacting the 5% of customers with the highest risk reached 38% of the churners. The simple rule reached 24% with the same number of contacts.
 - **The test still failed.** I had set three conditions and the model missed one. In December it predicted 32% less churn than there really was.
-- **A large part of the December churn looks like a payment problem.** On 5 December, 15,634 customers with the same payment method lost access in one day. Of all December churners with that method, 70% paid again within 60 days. I do not know the cause.
+- **A large part of the December churn looks like a payment problem.** On 5 December, 15,634 churners with the same payment method lost access in one day. Of all December churners with that method, 70% paid again within 60 days. I do not know the cause.
 - **I cannot show that an offer pays.** It depends on how many customers it convinces and how long they stay, and the data does not say. I recommend a small experiment before any campaign.
 
 Most churn comes from two groups that overlap: customers without automatic renewal (12% of customers, 52% of churners) and customers who were not in the list of the month before (10% of customers, 44% of churners).
@@ -46,6 +46,7 @@ The contact rule is a different, much smaller group than the 5%. It offers somet
 
 - **The offer is an assumption.** Its cost (25% of a monthly payment), its success (20% of churners) and the margin (50%) are not in the data. Neither is how long a saved customer stays.
 - **My labels are not the KKBox labels.** Among customers in both lists, my rule finds 80% of the official churners. Counting the customers that only KKBox includes, it finds 61.5%. I measured both before removing customers whose last payment was zero.
+- **Two features cannot be checked.** City and signup channel come from a file updated in November 2017. I cannot check that they had the same values on the prediction date. I did not test the model without them.
 - **The model is not ready for use.** One unusual month in the training data was enough to damage its March result. It needs a check for unusual months, and then a test on new months.
 - **The data is old.** It ends in March 2017.
 

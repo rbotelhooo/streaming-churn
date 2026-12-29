@@ -4,7 +4,7 @@
 
 ## What I recommend
 
-1. **Ask the payments team what happened on 5 December 2016.** On that day, 15,634 customers with the same payment method lost access. Most churners with this method paid again later, so this may be a payment problem and not customers who wanted to leave.
+1. **Ask the payments team what happened on 5 December 2016.** On that day, 15,634 churners with the same payment method lost access. Most churners with this method paid again later, so this may be a payment problem and not customers who wanted to leave.
 2. **Run a small experiment on the 5% of customers with the highest risk.** Give the offer to about 1,500 customers and compare them with about 1,500 who do not get it, chosen at random. The comparison is fair even if the model is not perfect, because both groups come from the same list. If the offer convinces nobody, the expected cost is up to about 36,000 NTD. Follow both groups for at least three months.
 3. **Do not launch a wide discount campaign now.** Most customers would stay anyway, and the discount given to them is lost.
 

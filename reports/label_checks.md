@@ -1,11 +1,34 @@
 # Checks of the churn labels
 
+## What changed after these checks
+
+Everything below this section describes an earlier version of the churn rule. The final version is in notebook 04, cell 41. The table is kept as it was, and its line numbers are used here.
+
+| Marked "Wrong" | Corrected? | Where | What the final version does |
+|---|---|---|---|
+| 1. Gap of exactly 30 days | Yes | Notebook 04, cell 41 | A payment on day 30 is still in time. Only a gap of more than 30 days is churn. |
+| 7. Transaction files | Yes | Notebook 04, cell 1, and notebook 05 | Both transaction files are used. The corrected March test leaves out the 85,025 customers who had already paid beyond March. |
+| 8. Payments of zero | Yes | Notebook 04, cell 41 | A payment of zero is not a renewal. |
+| 10a. Payment variables | Yes | Notebook 05 | The variables are calculated again from both files, without repeated rows. Later notebooks use the same corrected transactions. |
+
+Notebooks 01 to 03 were not corrected. They are kept as the first version.
+
+| Agreement with the official February labels | Earlier version | Final version |
+|---|---|---|
+| Official churners found, customers in both lists | 79.42% | **80.05%** |
+| Our churners that KKBox agrees with | 98.90% | **99.40%** |
+| Official churners found, full official list | 61.0% (38,731 of 63,471) | **61.5%** (39,037 of 63,471) |
+
+The two changes to the rule were chosen after looking at the February labels, so February is not an independent test of the final rule. These values were measured before removing customers whose last payment was zero, which the project does from notebook 06 on.
+
+## About the checks
+
 This file compares the churn rule of this project with the KKBox documentation on Kaggle and with the official February 2017 labels (`train.csv`). March labels were not used.
 
 - "Page" is the Kaggle data page. "Script" is `WSDMChurnLabeller.scala`.
 - **Every statement about the script is not verified.** The script file was never read. The statements come from a copy of its text, pasted from the Kaggle page. In that copy, the 30-day limit is `val lateRenewals = renewals.filter(col("gap") >= 30)`.
 - The page was also read as pasted text.
-- "New rule" is the last version of `label_month` in notebook 04. Letters A to L are the checks at the end of that notebook.
+- "New rule" is the second version of `label_month` in notebook 04 (cell 15), not the final one (cell 41). Letters A to L are the checks that follow it.
 - Cells are counted from 1. In notebooks 01 to 03, the note at the top is not counted.
 
 | Condition | What Kaggle says | What we do | Evidence | Verdict |
