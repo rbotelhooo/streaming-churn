@@ -4,9 +4,10 @@ I studied churn in a music streaming service, with real data from KKBox. I built
 
 ## The answer
 
-- **The model finds more churners than a simple rule.** Over three test months, contacting the 5% of customers with the highest risk reached 38% of the churners. The simple rule reached 24% with the same number of contacts.
-- **The test still failed.** I had set three conditions and the model missed one. In December it predicted 32% less churn than there really was.
-- **A large part of the December churn looks like a payment problem.** On 5 December, 15,634 churners with the same payment method lost access in one day. Of all December churners with that method, 70% paid again within 60 days. I do not know the cause.
+- **The model finds more churners than a simple rule.** Over three test months, contacting the 5% of customers with the highest risk reached 38% of the churners. With the same number of contacts, logistic regression, a simpler model, reached 35%, and a simple rule reached 24%.
+- **It works mostly for customers without automatic renewal.** It reached 63% of the churners in this group, but only 12% of the churners with automatic renewal, who are almost half of all churners.
+- **The test still failed.** I had set three conditions and the model missed one. In December it predicted 32% less churn than there really was. The simple rule and logistic regression would have missed this condition too, by 28% and 29%. December had 6.0% churn, and the months used for training had 4.3% to 4.6%.
+- **A large part of the December churn looks like a payment problem.** On 5 December, 15,634 churners with the same payment method lost access in one day. Of all December churners with that method, 70% paid again within 60 days. Only 33% of them had cancelled, against 98% in November. I could not check if they kept listening to music, because the listening file was not available. I do not know the cause.
 - **I cannot show that an offer pays.** It depends on how many customers it convinces and how long they stay, and the data does not say. I recommend a small experiment before any campaign.
 
 Most churn comes from two groups that overlap: customers without automatic renewal (12% of customers, 52% of churners) and customers who were not in the list of the month before (10% of customers, 44% of churners).
@@ -26,7 +27,7 @@ My first version tested the model on March 2017 only. It had two mistakes, and I
 ## How it works
 
 - **Data:** two transaction files, with 21.5 million and 1.4 million rows, and a customer file. SQL in DuckDB turns them into one row per customer and month.
-- **Customers:** those whose subscription, as known on the first day of the month, ends in that month. Their last payment must be above zero. There were 852,684 to 875,500 in each test month.
+- **Customers:** those whose subscription, as known on the first day of the month, ends in that month. Their last payment must be above zero. There were 852,684 to 875,500 in each test month. This rule leaves out 1.4% of customers in the test months, but 18% of the churners. In November 2016 it leaves out 60% of the churners. So the results are only about paying customers.
 - **Churn:** the customer has no access at the end of the month and does not pay within 30 days after access ended.
 - **Model:** LightGBM, with 15 features from payments and the customer profile. I compared it with logistic regression and with a simple rule: the churn rate by automatic renewal and last cancellation.
 - **Choosing the settings:** only on September, October and November 2016.
@@ -38,9 +39,11 @@ My first version tested the model on March 2017 only. It had two mistakes, and I
 | Predicted churn is within 20% of actual churn | -32.2% | -5.1% | -6.9% | **Fail** |
 | The contact rule makes a profit over the three months, if a saved customer stays 3 months (NTD) | 40,820 | 131,063 | 20,539 | Pass (192,423) |
 
-The contact rule is a different, much smaller group than the 5%. It offers something only to customers with a positive expected profit: 0.41% of customers and 6% of churners.
+The contact rule is a different, much smaller group than the 5%. It offers something only to customers with a positive expected profit: 0.41% of customers and 6% of churners. With my assumptions, a positive expected profit is the same as a risk above 50%, whatever the price. So the third condition mostly shows that more than half of the chosen customers really left (74%). It does not prove that the offer pays.
 
-**After the test,** I looked for the causes. In a separate check on March 2017, LightGBM found only 19.4% of churners and logistic regression found 39.2%. Without December in the training data, LightGBM found 41.5%. So the unusual December also damaged the March result. This is an explanation, not a new test, and the test result stays the same.
+In December, the probabilities of LightGBM were also worse than those of the simple rule (log loss 0.219 against 0.214, lower is better).
+
+**After the test,** I looked for the causes. In a separate check on March 2017, LightGBM found only 19.4% of churners and logistic regression found 39.2%. Without December in the training data, LightGBM found 41.5%. Without the two features based on days, and with December, it found 41.3%. So the failure needs both December and these features. I did not test if the cause is 5 December or the whole month. This is an explanation, not a new test, and the test result stays the same.
 
 ## Limits
 

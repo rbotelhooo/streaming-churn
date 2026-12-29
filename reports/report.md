@@ -5,7 +5,7 @@
 ## What I recommend
 
 1. **Ask the payments team what happened on 5 December 2016.** On that day, 15,634 churners with the same payment method lost access. Most churners with this method paid again later, so this may be a payment problem and not customers who wanted to leave.
-2. **Run a small experiment on the 5% of customers with the highest risk.** Give the offer to about 1,500 customers and compare them with about 1,500 who do not get it, chosen at random. The comparison is fair even if the model is not perfect, because both groups come from the same list. If the offer convinces nobody, the expected cost is up to about 36,000 NTD. Follow both groups for at least three months.
+2. **Run a small experiment on the 5% of customers with the highest risk.** Give the offer to about 5,300 customers and compare them with about 5,300 who do not get it, chosen at random. The comparison is fair even if the model is not perfect, because both groups come from the same list. If the offer convinces nobody, the expected cost is up to about 130,000 NTD. Follow both groups for at least three months. Compare the money received from each group, not only the churn.
 3. **Do not launch a wide discount campaign now.** Most customers would stay anyway, and the discount given to them is lost.
 
 ## Why
@@ -15,15 +15,17 @@
 - Customers without automatic renewal are 12% of customers and 52% of churners.
 - Customers who were not in the list of the month before are 10% of customers and 44% of churners.
 
-**The model helps to find them.** If we contact 5% of customers each month, about 43,000 people, the model reaches 38% of the churners. A simple rule, based on automatic renewal and cancellations, reaches 24%. Of the customers the model picks, 38% really leave. The other 62% would have stayed.
+**The model helps to find them.** If we contact 5% of customers each month, about 43,000 people, the model reaches 38% of the churners. A simple rule, based on automatic renewal and cancellations, reaches 24%. A simpler model, logistic regression, reaches 35%. Of the customers the model picks, 38% really leave. The other 62% would have stayed.
+
+The model works mostly for customers without automatic renewal: it reaches 63% of their churners, but only 12% of the churners with automatic renewal.
 
 **The model failed its test.** I set three conditions before the test and it missed one. In December it expected 4.1% of customers to leave, and 6.0% did. The other two months were close.
 
-**December looks like a payment problem.** With this payment method and automatic renewal, 15,634 of the customers who lost access on 5 December count as churners. On other days in December there were 158 to 453. Of all December churners with this method, 70% paid again within 60 days. In November it was 8%. I do not know the cause.
+**December looks like a payment problem.** With this payment method and automatic renewal, 15,634 of the customers who lost access on 5 December count as churners. On other days in December there were 158 to 453. Of all December churners with this method, 70% paid again within 60 days. In November it was 8%. Only 33% of them had cancelled, against 98% in November. About 16,200 of them paid 31 to 45 days after losing access, just after my 30-day limit. Without them, December churn would be about 4.1%, close to what the model expected. I could not check if they kept listening to music. I do not know the cause.
 
 ## Does an offer pay?
 
-I assumed that the offer costs 25% of a monthly payment, convinces 20% of the churners, and that the margin is 50%. I also assumed that churners who refuse the offer cost nothing, because they do not use the discount. The answer then depends on how long a saved customer stays. There are two different ways to choose who gets it. The small group, on the right, was chosen assuming that a saved customer stays 3 months.
+I assumed that the offer costs 25% of a monthly payment, convinces 20% of the churners, and that the margin is 50%. I also assumed that churners who refuse the offer cost nothing, because they do not use the discount. The answer then depends on how long a saved customer stays. There are two different ways to choose who gets it. The small group, on the right, was chosen assuming that a saved customer stays 3 months. With my assumptions, it is simply the customers with a risk above 50%.
 
 | | The 5% with the highest risk | Only customers with a positive expected profit |
 |---|---|---|
@@ -43,16 +45,19 @@ These are estimates, not forecasts.
 
 ## What the experiment would tell us
 
-- **It would tell us** if the offer reduces churn in the 5% group. With 1,386 to 1,516 customers in each group, depending on the month, it has an 80% chance of detecting a drop of 5 points. If the offer convinces 20% of churners, the drop would be 7 to 9 points.
+- **It would tell us** if the offer reduces churn in the 5% group. With 5,300 customers in each group, it has an 80% chance of detecting a drop of about 2.6 points.
+- **It would help to tell us if the offer pays.** With the 12-month value, churn must drop by 4.4 to 4.6 points. If the offer convinces 20% of churners, the drop would be 7 to 9 points. Groups of 1,500 are too small to separate these two numbers well.
+- **If saved customers stay only 3 months,** churn must drop by 11 to 13 points. That is more than the 7 to 9 I assume, so the offer would lose money.
 - **It would tell us if the effect lasts,** but only if we follow both groups for at least three months.
-- **It would not tell us** if the offer works in the small group, because very few of its customers would be in the experiment. It could also miss a real drop of less than 5 points.
+- **It would not tell us** if the offer works in the small group, because few of its customers would be in the experiment.
 
 **How to read the result:** if saved customers stay 3 months, the offer must convince 26% to 36% of the churners to pay for itself. With the 12-month value, 10% to 13% is enough. If they stay only 1 month, it never pays.
 
 ## What could be wrong
 
 - **The assumptions.** The cost, the success of the offer and the margin are my assumptions. They are not in the data.
-- **Unusual months.** After the test, I checked March 2017. The model found only 19% of the churners, and a simpler model found 39%. Without December in its training data, it found 41%. This is an explanation, not a new test. The model is not ready for use without a check for months like this.
+- **Unusual months.** After the test, I checked March 2017. The model found only 19% of the churners, and a simpler model found 39%. It found 41% without December in its training data, and also 41% without two features based on days. This is an explanation, not a new test. The model is not ready for use without a check for months like this.
+- **Customers left out.** Customers whose last payment was zero are not in these results. In the three months, they were 18% of all churners.
 - **My definition of churn.** It is close to the KKBox definition, but not the same. Some customers who paid late count as churners.
 - **Old data.** It ends in March 2017. Customers and prices may have changed since then.
 
