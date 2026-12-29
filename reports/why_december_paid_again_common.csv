@@ -1,0 +1,7 @@
+payment,month,churners,paid_31_to_45_pct,paid_46_to_59_pct,not_within_59_pct
+all methods,2016-11,13793,9.0,1.9,89.1
+all methods,2016-12,30290,56.6,0.7,42.7
+all methods,2017-01,16686,8.1,2.2,89.8
+method 41,2016-11,6476,5.4,0.9,93.7
+method 41,2016-12,23224,69.7,0.2,30.0
+method 41,2017-01,9370,3.7,2.0,94.3

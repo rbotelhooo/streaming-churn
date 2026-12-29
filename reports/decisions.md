@@ -108,3 +108,13 @@ Only an experiment with a control group can answer these two questions.
 - In March, which does not count for the decision, LightGBM found only 19.4% of churners. Logistic regression found 39.2% and the simple rule 28.3%. I do not know why yet.
 
 I do not change the model because of this result. Next I look for the cause of December and March. Anything I learn there is an explanation, not a new test result.
+
+## 8. Why December and March went wrong (29 December 2026)
+
+These checks were made after the test. They explain the result and do not change it.
+
+- **December looks like a payment problem.** 15,634 customers with automatic renewal and payment method 41 lost access on 5 December and count as churn. On other days there were 158 to 453. In the whole month, 70% of the churners with this method paid again within 60 days. In November it was 8%. I do not know what happened on that day.
+- **March failed mainly because December was in the training data.** Without December, LightGBM finds 41.5% of churners in March instead of 19.4%. Without the two features based on days, it finds 41.3%.
+- **Logistic regression was more stable, but not better in most months.** LightGBM found more churners in 6 of 7 months. The worst month was 19.4% for LightGBM and 28.5% for logistic regression.
+
+**What I decide:** I do not change the model or the test result. For a next version, I would check each month for unusual days before training on it, replace the features based on days, and test on months I have not seen.

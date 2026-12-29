@@ -1,0 +1,7 @@
+payment,month,churners,three_main_days,three_main_days_pct,cancelled_in_month_pct
+all methods,2016-11,13793,"6, 30, 16",12.5,77.1
+all methods,2016-12,30290,"5, 6, 29",56.3,38.9
+all methods,2017-01,16686,"6, 25, 26",12.5,81.7
+method 41,2016-11,6476,"30, 29, 23",15.9,98.3
+method 41,2016-12,23224,"5, 29, 30",71.0,33.0
+method 41,2017-01,9370,"25, 26, 14",13.8,98.8

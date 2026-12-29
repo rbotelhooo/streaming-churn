@@ -1,0 +1,5 @@
+cause,version,march,march_needs,february,february_needs,supported
+December in the training data,b. without December,41.46,36.22,41.96,40.75,yes
+the day features,d. without the day features,41.3,36.22,41.9,40.75,yes
+the 28 days of February,e. calendar length,36.15,36.22,37.95,40.75,no
+December and the 28 days together,f. b and e together,42.98,36.22,41.93,40.75,yes

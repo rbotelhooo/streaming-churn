@@ -1,0 +1,16 @@
+feature,february,march,change
+days_until_expiry,0.003,1.064,1.061
+days_since_last,0.112,1.07,0.958
+payment_method,1.208,0.574,-0.634
+auto_renew,0.892,0.321,-0.571
+amount_paid,0.267,-0.001,-0.267
+days_as_customer,0.23,0.343,0.113
+n_payments,0.25,0.17,-0.079
+city,-0.025,0.02,0.045
+n_cancellations,0.002,0.027,0.025
+n_plan_lengths,0.002,0.025,0.023
+total_paid,-0.008,0.007,0.015
+last_was_cancellation,0.26,0.246,-0.014
+signup_channel,-0.001,0.006,0.007
+list_price,0.037,0.041,0.005
+plan_days,0.001,0.0,-0.001
