@@ -5,7 +5,7 @@
 ## What I recommend
 
 1. **Ask the payments team what happened on 5 December 2016.** On that day, 15,634 churners with the same payment method lost access. Most churners with this method paid again later, so this may be a payment problem and not customers who wanted to leave.
-2. **Run a small experiment on the 5% of customers with the highest risk.** Give the offer to about 5,300 customers and compare them with about 5,300 who do not get it, chosen at random. The comparison is fair even if the model is not perfect, because both groups come from the same list. If the offer convinces nobody, the expected cost is up to about 130,000 NTD. Follow both groups for at least three months. Compare the money received from each group, not only the churn.
+2. **Run a small experiment on the 5% of customers with the highest risk.** Give the offer to about 5,300 customers and compare them with about 5,300 who do not get it, chosen at random. The comparison is fair even if the model is not perfect, because both groups come from the same list. If the offer convinces nobody, the expected cost is up to about 130,000 NTD. Follow both groups for at least three months. Compare the churn of the two groups. Also record the money received, but do not decide with it: payments vary so much that the experiment would need 21,500 to 172,600 customers in each group.
 3. **Do not launch a wide discount campaign now.** Most customers would stay anyway, and the discount given to them is lost.
 
 ## Why
@@ -17,7 +17,7 @@
 
 **The model helps to find them.** If we contact 5% of customers each month, about 43,000 people, the model reaches 38% of the churners. A simple rule, based on automatic renewal and cancellations, reaches 24%. A simpler model, logistic regression, reaches 35%. Of the customers the model picks, 38% really leave. The other 62% would have stayed.
 
-The model works mostly for customers without automatic renewal: it reaches 63% of their churners, but only 12% of the churners with automatic renewal.
+The model works mostly for customers without automatic renewal: it reaches 63% of their churners, but only 12% of the churners with automatic renewal. It finds almost none of the churners with automatic renewal who were already in the list of the month before (4%), and they are 42% of all churners.
 
 **The model failed its test.** I set three conditions before the test and it missed one. In December it expected 4.1% of customers to leave, and 6.0% did. The other two months were close.
 
