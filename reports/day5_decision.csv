@@ -1,0 +1,3 @@
+version,march,march_needs,february,february_needs,passes,reading
+without 5 December,40.80533637029204,36.2,42.15649768604713,40.75,yes,Supported: 5 December explains the March result.
+without 6 December,18.86439437078012,36.2,41.79743603383159,40.75,no,Supported: 5 December explains the March result.

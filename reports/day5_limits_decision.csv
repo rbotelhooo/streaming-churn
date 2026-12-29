@@ -1,0 +1,4 @@
+limit_days,december_prediction_error_pct,within_20_pct
+30,-30.7,no
+45,2.5,yes
+60,1.0,yes

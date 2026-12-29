@@ -21,7 +21,7 @@ The model works mostly for customers without automatic renewal: it reaches 63% o
 
 **The model failed its test.** I set three conditions before the test and it missed one. In December it expected 4.1% of customers to leave, and 6.0% did. The other two months were close.
 
-**December looks like a payment problem.** With this payment method and automatic renewal, 15,634 of the customers who lost access on 5 December count as churners. On other days in December there were 158 to 453. Of all December churners with this method, 70% paid again within 60 days. In November it was 8%. Only 33% of them had cancelled, against 98% in November. About 16,200 of them paid 31 to 45 days after losing access, just after my 30-day limit. Without them, December churn would be about 4.1%, close to what the model expected. I could not check if they kept listening to music. I do not know the cause.
+**December looks like a payment problem.** With this payment method and automatic renewal, 15,634 of the customers who lost access on 5 December count as churners. On other days in December there were 158 to 453. Of the customers with this method who were due to renew on 5 December, 82% churned. On other days it was 1% to 2%. Of all December churners with this method, 70% paid again within 60 days. In November it was 8%. Only 33% of them had cancelled, against 98% in November. About 16,200 of them paid 31 to 45 days after losing access, just after my 30-day limit. With a limit of 45 days, December churn would be 3.7%, and the model would expect 3.8%. I could not check if they kept listening to music. I do not know the cause.
 
 ## Does an offer pay?
 
@@ -56,7 +56,7 @@ These are estimates, not forecasts.
 ## What could be wrong
 
 - **The assumptions.** The cost, the success of the offer and the margin are my assumptions. They are not in the data.
-- **Unusual months.** After the test, I checked March 2017. The model found only 19% of the churners, and a simpler model found 39%. It found 41% without December in its training data, and also 41% without two features based on days. This is an explanation, not a new test. The model is not ready for use without a check for months like this.
+- **Unusual months.** After the test, I checked March 2017. The model found only 19% of the churners, and a simpler model found 39%. It found 41% without the customers due on 5 December, who are 0.4% of its training data. This is an explanation, not a new test. The model is not ready for use without a check for months like this.
 - **Customers left out.** Customers whose last payment was zero are not in these results. In the three months, they were 18% of all churners.
 - **My definition of churn.** It is close to the KKBox definition, but not the same. Some customers who paid late count as churners.
 - **Old data.** It ends in March 2017. Customers and prices may have changed since then.

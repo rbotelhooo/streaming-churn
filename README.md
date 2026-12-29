@@ -6,8 +6,8 @@ I studied churn in a music streaming service, with real data from KKBox. I built
 
 - **The model finds more churners than a simple rule.** Over three test months, contacting the 5% of customers with the highest risk reached 38% of the churners. With the same number of contacts, logistic regression, a simpler model, reached 35%, and a simple rule reached 24%. LightGBM's advantage over logistic regression comes from customers with only one payment: it reached 91% of their churners, and logistic regression 61%.
 - **It works mostly for customers without automatic renewal.** It reached 63% of the churners in this group, but only 12% of the churners with automatic renewal, who are almost half of all churners. For those with automatic renewal who were also in the list of the month before, 42% of all churners, it reached 4%, the same as the simple rule.
-- **The test still failed.** I had set three conditions and the model missed one. In December it predicted 32% less churn than there really was. The simple rule and logistic regression would have missed this condition too, by 28% and 29%. December had 6.0% churn, and the months used for training had 4.3% to 4.6%.
-- **A large part of the December churn looks like a payment problem.** On 5 December, 15,634 churners with the same payment method lost access in one day. Of all December churners with that method, 70% paid again within 60 days. Only 33% of them had cancelled, against 98% in November. I could not check if they kept listening to music, because the listening file was not available. I do not know the cause.
+- **The test still failed.** I had set three conditions and the model missed one. In December it predicted 32% less churn than there really was. The simple rule and logistic regression would have missed this condition too, by 28% and 29%. December had 6.0% churn, and the months used for training had 4.3% to 4.6%. With a limit of 45 or 60 days instead of 30, the December prediction would be within 3% of real churn. I chose 30 days before the test, so the result does not change.
+- **A large part of the December churn looks like a payment problem.** On 5 December, 19,211 customers with the same payment method were due to renew, and 82% of them churned. On other days it was 1% to 2%. Of all December churners with that method, 70% paid again within 60 days. Only 33% of them had cancelled, against 98% in November. I could not check if they kept listening to music, because the listening file was not available. I do not know the cause.
 - **I cannot show that an offer pays.** It depends on how many customers it convinces and how long they stay, and the data does not say. I recommend a small experiment before any campaign.
 
 Most churn comes from two groups that overlap: customers without automatic renewal (12% of customers, 52% of churners) and customers who were not in the list of the month before (10% of customers, 44% of churners).
@@ -43,7 +43,7 @@ The contact rule is a different, much smaller group than the 5%. It offers somet
 
 In December, the probabilities of LightGBM were also worse than those of the simple rule (log loss 0.219 against 0.214, lower is better).
 
-**After the test,** I looked for the causes. In a separate check on March 2017, LightGBM found only 19.4% of churners and logistic regression found 39.2%. Without December in the training data, LightGBM found 41.5%. Without the two features based on days, and with December, it found 41.3%. So the failure needs both December and these features. I did not test if the cause is 5 December or the whole month. This is an explanation, not a new test, and the test result stays the same.
+**After the test,** I looked for the causes. In a separate check on March 2017, LightGBM found only 19.4% of churners and logistic regression found 39.2%. Without December in the training data, LightGBM found 41.5%. Without the two features based on days, and with December, it found 41.3%. One day is enough to explain it: without the 19,211 customers due on 5 December, 0.4% of the training data, it found 40.8%. Without the customers due on 6 December, it found 18.9%. This is an explanation, not a new test, and the test result stays the same.
 
 ## Limits
 
@@ -51,7 +51,7 @@ In December, the probabilities of LightGBM were also worse than those of the sim
 - **My labels are not the KKBox labels.** Among customers in both lists, my rule finds 80% of the official churners. Counting the customers that only KKBox includes, it finds 61.5%. I measured both before removing customers whose last payment was zero.
 - **The predicted risk is reliable only for customers without automatic renewal.** I split each type of customer into five risk groups in each month. Without automatic renewal, all 15 predictions were within 20% of real churn. With automatic renewal, 11 of 15 were not.
 - **Two features cannot be checked.** City and signup channel come from a file updated in November 2017. I cannot check that they had the same values on the prediction date. I did not test the model without them.
-- **The model is not ready for use.** One unusual month in the training data was enough to damage its March result. It needs a check for unusual months, and then a test on new months.
+- **The model is not ready for use.** One unusual day in the training data was enough to damage its March result. It needs a check for unusual days, and then a test on new months.
 - **The data is old.** It ends in March 2017.
 
 ## Notebooks
@@ -70,6 +70,7 @@ Notebooks 01 to 03 are the first version. Their results were later corrected.
 | [08_final_test](notebooks/08_final_test.ipynb) | Runs the final test |
 | [09_why_december_and_march](notebooks/09_why_december_and_march.ipynb) | Looks for the causes of the December and March results |
 | [10_where_it_fails](notebooks/10_where_it_fails.ipynb) | Looks at which churners the model misses and how big the experiment must be |
+| [11_december_day_and_limit](notebooks/11_december_day_and_limit.ipynb) | Tests if 5 December explains the March result, and what changes with a limit of 45 or 60 days |
 
 ## Run it
 
