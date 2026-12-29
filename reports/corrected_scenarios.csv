@@ -1,0 +1,7 @@
+result,published,fixed_order,corrected
+losses: everyone,16.0,16.0,16.0
+losses: rule,12.0,12.0,12.0
+losses: 5% highest risk,7.0,7.0,7.0
+losses: 5% most value at risk,7.0,7.0,7.0
+losses: only if worth it,0.0,0.0,1.0
+free_month_contacted_pct,1.21,1.32,1.03

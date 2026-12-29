@@ -1,0 +1,4 @@
+customers_in,customers,official_churn_pct,predicted_churn_pct,share_of_churners_pct,in_top_5pct,churners_in_top_5pct,share_of_top_5pct,expected_customers
+removed,85025,16.28,6.85,18.1,3348,2925,7.07,85025
+kept,862158,7.26,5.45,81.9,44011,28241,92.93,862158
+all published,947183,8.07,5.57,100.0,47359,31166,100.0,947183

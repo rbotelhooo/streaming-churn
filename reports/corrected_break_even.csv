@@ -1,0 +1,4 @@
+version,customers_contacted,churn_of_contacted_pct,minimum_success_pct,minimum_drop_points,group_size_for_2_points
+published,47359,65.8,3.8,2.5,8937
+fixed_order,47359,65.7,3.8,2.5,8946
+corrected,43107,63.5,4.1,2.6,9180
