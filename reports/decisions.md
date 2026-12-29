@@ -153,3 +153,12 @@ A review found weak points in my analysis. These checks look at them. I have alr
 - **A separate model for automatic renewal** stays only if it finds at least 1 point more churners at 5% on average, and the log loss is not worse.
 - **A stronger simple rule** is added for comparison: churn rate by automatic renewal, plan length and payment method.
 - Then I show the final version once for December to March, even if it is worse.
+
+## 10. What notebooks 10 and 11 showed (29 December 2026)
+
+- **Where the model fails:** it finds 63% of churners with manual renewal and 12% with automatic renewal. Its advantage over logistic regression comes from customers with only one payment.
+- **Experiment:** 5,300 customers in each group are enough to measure churn, but not money received. I had recommended comparing money, and I corrected the report.
+- **5 December explains the March result.** Without the customers due on that day, LightGBM finds 40.8% of churners in March. Without 6 December, it finds 18.9%.
+- **The December failure depends on the limit.** With 45 and 60 days, the prediction is within 3% of real churn. The official limit stays at 30 days and the test stays failed.
+
+**One more rule for notebook 12, decided before running it.** I also show the final version without unusual days in the training data. A day is unusual if at least 1,000 customers with the same payment method and type of renewal were due, and their churn was at least 5 times the median of the other days of that month. I chose this rule after seeing 5 December, so it only shows what such a check could do. It does not choose the model.
