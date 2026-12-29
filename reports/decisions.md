@@ -118,3 +118,38 @@ These checks were made after the test. They explain the result and do not change
 - **Logistic regression was more stable, but not better in most months.** LightGBM found more churners in 6 of 7 months. The worst month was 19.4% for LightGBM and 28.5% for logistic regression.
 
 **What I decide:** I do not change the model or the test result. For a next version, I would check each month for unusual days before training on it, replace the features based on days, and test on months I have not seen.
+
+## 9. Next checks, decided before running them (29 December 2026)
+
+A review found weak points in my analysis. These checks look at them. I have already seen the results of December to March, so **this is exploration, not a new test**. The result of the final test does not change.
+
+**Notebook 10: where does the model fail?** No new model.
+
+- I split the customers who were not in the list of the month before into three: first payment, plan longer than 31 days, and all others.
+- A group is badly predicted if the average prediction is more than 20% away from its real churn.
+- I calculate the size of the experiment for churn and for money received.
+
+**Notebook 11: is 5 December the cause of the March result?** I train again without the customers with payment method 41 and automatic renewal whose subscription ended on 5 December.
+
+- The cause is supported if LightGBM finds at least 36.2% of churners in March and at least 40.75% in February. These are the limits of notebook 09.
+- As a control, I do the same for 6 December. If that also solves March, the day is not the cause.
+- I also show the result without only the 15,634 churners. It does not count for the decision, because it removes customers by their result.
+
+**Notebook 11: does the 30-day limit matter?** I compare 30, 45 and 60 days.
+
+| Limit | Months I can measure |
+|---|---|
+| 30 days | December, January, February |
+| 45 days | December, January |
+| 60 days | December |
+
+- In each comparison, all limits use the same training months, and only months whose churn was already known.
+- The December failure depends on the limit if the prediction is within 20% of real churn with both 45 and 60 days.
+- The official rule stays at 30 days, whatever the result.
+
+**Notebook 12: can the model be better?** I choose with September, October and November 2016 only, and change one thing at a time.
+
+- **Simpler or safer changes** stay if the average log loss is not more than 1% worse: no city and signup channel, days as customer limited to 365, and smaller settings.
+- **A separate model for automatic renewal** stays only if it finds at least 1 point more churners at 5% on average, and the log loss is not worse.
+- **A stronger simple rule** is added for comparison: churn rate by automatic renewal, plan length and payment method.
+- Then I show the final version once for December to March, even if it is worse.
