@@ -1,0 +1,13 @@
+month,saved_customer_stays,minimum_success_pct,minimum_drop_points,possible
+2016-12,1 month,181.9,64.8,no
+2016-12,2 months,60.6,21.6,yes
+2016-12,3 months,36.4,13.0,yes
+2016-12,12 months,12.9,4.6,yes
+2017-01,1 month,128.0,55.9,no
+2017-01,2 months,42.7,18.6,yes
+2017-01,3 months,25.6,11.2,yes
+2017-01,12 months,10.0,4.4,yes
+2017-02,1 month,178.0,63.8,no
+2017-02,2 months,59.3,21.3,yes
+2017-02,3 months,35.6,12.8,yes
+2017-02,12 months,12.8,4.6,yes

@@ -1,0 +1,5 @@
+condition,2016-12,2017-01,2017-02,total,result
+1. LightGBM finds more churners in every month,29.78 / 28.53 / 19.46,44.96 / 41.18 / 26.25,41.75 / 37.71 / 27.42,,PASS
+2. Predicted churn within 20% in every month,-32.2%,-5.1%,-6.9%,,FAIL
+3. Total profit of the contact rule above zero,"40,820","131,063","20,539","192,423",PASS
+Whole test,,,,,FAIL

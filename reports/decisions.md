@@ -92,3 +92,19 @@ The test is run once. I do not change the model or the rules after seeing it.
 - How long a saved customer stays. The profit changes a lot with this and with the share of customers the offer convinces.
 
 Only an experiment with a control group can answer these two questions.
+
+## 7. Result of the final test (29 December 2026)
+
+**The test failed.** Two of the three conditions passed, and I needed all three.
+
+| Condition | December | January | February | Result |
+|---|---|---|---|---|
+| 1. LightGBM finds more churners in the top 5% (LightGBM / logistic / rule) | 29.8 / 28.5 / 19.5% | 45.0 / 41.2 / 26.3% | 41.7 / 37.7 / 27.4% | Pass |
+| 2. Predicted churn within 20% of real churn | -32.2% | -5.1% | -6.9% | **Fail** |
+| 3. Total profit of the contact rule, 3-month case (NTD) | 40,820 | 131,063 | 20,539 | Pass (192,423) |
+
+- December was the weakest month, as I expected. The model did not see the extra churn among customers with automatic renewal.
+- The contact rule reaches only 6.1% of churners and loses money if a saved customer stays 1 month.
+- In March, which does not count for the decision, LightGBM found only 19.4% of churners. Logistic regression found 39.2% and the simple rule 28.3%. I do not know why yet.
+
+I do not change the model because of this result. Next I look for the cause of December and March. Anything I learn there is an explanation, not a new test result.
