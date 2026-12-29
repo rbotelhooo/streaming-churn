@@ -1,92 +1,75 @@
 # Which subscribers are we losing, and who should we act on first?
 
-> **Notice:** the March results below include customers who had already renewed. A corrected analysis is in progress. The details are in [reports/decisions.md](reports/decisions.md).
+I studied churn in a music streaming service, with real data from KKBox. I built a model that says who is likely to leave, wrote down what it had to achieve, and tested it on three months that were not used to train it.
 
-A churn analysis of a music streaming service, using real data from KKBox: 21.5 million transactions and close to one million customers a month.
+## The answer
 
-**Short answer:** make a cheap offer to a small, well-chosen group. Contacting the 5% of customers with the highest predicted risk reaches 41% of the customers who leave. A simple rule reaches 26%. Offering a discount to everyone loses money in every scenario I tested.
+- **The model finds more churners than a simple rule.** Over three test months, contacting the 5% of customers with the highest risk reached 38% of the churners. The simple rule reached 24% with the same number of contacts.
+- **The test still failed.** I had set three conditions and the model missed one. In December it predicted 32% less churn than there really was.
+- **A large part of the December churn looks like a payment problem.** On 5 December, 15,634 customers with the same payment method lost access in one day. Of all December churners with that method, 70% paid again within 60 days. I do not know the cause.
+- **I cannot show that an offer pays.** It depends on how many customers it convinces and how long they stay, and the data does not say. I recommend a small experiment before any campaign.
 
-![Test results](reports/test_results.png)
+Most churn comes from two groups that overlap: customers without automatic renewal (12% of customers, 52% of churners) and customers who were not in the list of the month before (10% of customers, 44% of churners).
 
-The two-page report for a non-technical reader is in [reports/report.md](reports/report.md).
+![Left: churners found at 5% by the simple rule, logistic regression and LightGBM. Right: churn predicted by LightGBM and actual churn. December 2016 to February 2017.](reports/final_results.png)
 
-## Results on the test month
+The report for a manager is in [reports/report.md](reports/report.md).
 
-The model was trained on subscriptions ending in February 2017 and tested once on those ending in March 2017. The [decisions](reports/decisions.md) were written down before the test was opened.
+## What I got wrong first
 
-| Contacting 5% of customers | Simple rule | Model |
-|---|---|---|
-| Churners reached | 26.4% (26.1 to 26.7) | **40.8%** (40.4 to 41.1) |
-| Contacted customers who did leave | 42.6% | **65.8%** |
+My first version tested the model on March 2017 only. It had two mistakes, and I made a third one while correcting it. The full record is in [reports/decisions.md](reports/decisions.md).
 
-| All customers | Simple rule | Model |
-|---|---|---|
-| Log loss (lower is better) | 0.221 | **0.199** |
-| PR-AUC (higher is better) | 0.295 | **0.521** |
+- **Wrong customers.** 85,025 customers in the March test had already paid beyond March. One transaction file leaves out payments that end after 31 March, so I now use both files.
+- **Training on a result I could not know.** I trained on February to predict March, but on 1 March nobody knows yet who left in February.
+- **A limit that was too easy.** When I built my own churn labels, 98.8% matched the official ones, above the 98% limit I had set. But they missed 27% of the churners. I rejected that rule and wrote a better one.
 
-Intervals are 95% bootstrap intervals. The simple rule is the churn rate by auto-renew status and whether the last transaction was a cancellation.
+## How it works
 
-**What went less well:** the model predicted 5.6% churn and the real figure was 8.1%. It still ranked customers well, but its probabilities were too low, because February was a calmer month. It would need recalibrating every month.
+- **Data:** two transaction files, with 21.5 million and 1.4 million rows, and a customer file. SQL in DuckDB turns them into one row per customer and month.
+- **Customers:** those whose subscription, as known on the first day of the month, ends in that month. Their last payment must be above zero. There were 852,684 to 875,500 in each test month.
+- **Churn:** the customer has no access at the end of the month and does not pay within 30 days after access ended.
+- **Model:** LightGBM, with 15 features from payments and the customer profile. I compared it with logistic regression and with a simple rule: the churn rate by automatic renewal and last cancellation.
+- **Choosing the settings:** only on September, October and November 2016.
+- **Final test:** December 2016, January 2017 and February 2017. For each month, I trained only on earlier months whose churn was already known on its first day. I published the conditions before I ran the test, and [the commit history](https://github.com/rbotelhooo/streaming-churn/commit/fad480b4e643e78bb06cbc2ad47c4bb5aa81bed4) shows it. December and January were new to me. No model had been tested on them, but I had already seen their churn rates. I had already used February in my first version.
 
-## What the data shows
+| Condition, set before the test | December | January | February | Result |
+|---|---|---|---|---|
+| LightGBM finds more churners at 5% than logistic regression and the simple rule | 29.8 / 28.5 / 19.5% | 45.0 / 41.2 / 26.3% | 41.7 / 37.7 / 27.4% | Pass |
+| Predicted churn is within 20% of actual churn | -32.2% | -5.1% | -6.9% | **Fail** |
+| The contact rule makes a profit over the three months, if a saved customer stays 3 months (NTD) | 40,820 | 131,063 | 20,539 | Pass (192,423) |
 
-Customers whose subscription ended in February:
+The contact rule is a different, much smaller group than the 5%. It offers something only to customers with a positive expected profit: 0.41% of customers and 6% of churners.
 
-| Group | Customers | Churn |
-|---|---|---|
-| Last transaction was a cancellation | 3,600 | 57.6% |
-| No auto-renew | 106,380 | 30.4% |
-| Auto-renew on | 771,497 | 2.1% |
+**After the test,** I looked for the causes. In a separate check on March 2017, LightGBM found only 19.4% of churners and logistic regression found 39.2%. Without December in the training data, LightGBM found 41.5%. So the unusual December also damaged the March result. This is an explanation, not a new test, and the test result stays the same.
 
-- The first two groups are 12.5% of customers and 68% of all churn.
-- In March, customers who were not in the February group were 9% of customers and 43% of churn.
+## Limits
 
-This does not show that turning on auto-renew reduces churn. Customers who turn it on may already be more loyal.
+- **The offer is an assumption.** Its cost (25% of a monthly payment), its success (20% of churners) and the margin (50%) are not in the data. Neither is how long a saved customer stays.
+- **My labels are not the KKBox labels.** Among customers in both lists, my rule finds 80% of the official churners. Counting the customers that only KKBox includes, it finds 61.5%. I measured both before removing customers whose last payment was zero.
+- **The model is not ready for use.** One unusual month in the training data was enough to damage its March result. It needs a check for unusual months, and then a test on new months.
+- **The data is old.** It ends in March 2017.
 
-## Does listening data help?
+## Notebooks
 
-Only a little. This is what the model gains, when contacting 5% of customers, if the last 60 days of listening are added to the payment history:
+Notebooks 01 to 03 are the first version. Their results were later corrected.
 
-| Extra churners reached | Gain in points | 95% interval |
-|---|---|---|
-| February (validation) | 2.7 | 2.1 to 3.4 |
-| March | 0.75 | 0.55 to 0.97 |
-
-March had already been used once as the test month, so this is a confirmation and not a clean test. The payment-only model reaches 40.8% of churners in the main test and 40.7% in notebook 3, because it was trained again with the rows in a different order.
-
-**Recommendation:** start with payment history only. Add listening data only if it is already processed for other uses.
-
-Two groups stand out among the February customers:
-
-- **No auto-renew and no recorded use in 60 days:** 93% of them left, but they were only 835 people.
-- **Auto-renew on and no recorded use in 60 days:** 180,212 customers, and only 3.2% left. Contacting them could remind them to cancel, so any message should be tested first.
-
-## Method
-
-1. **SQL in DuckDB** turns the transactions into one row per customer, using only what was known on the cutoff date.
-2. **Population:** active subscriptions that end in the following month, 881,477 for training and 947,183 for the test.
-3. **Models:** the average, the simple rule, logistic regression and LightGBM, compared on 20% of the February customers and logged in MLflow.
-4. **Value:** expected payments over the next 12 months, by type of plan.
-5. **Decision:** five contact strategies compared by profit, across 16 combinations of offer cost and success rate.
-6. **Experiment:** the design of an A/B test, because a churn model cannot say whether an offer works.
-
-## Limitations
-
-- **One test month.** The intervals cover chance within March, not differences between months.
-- **Small changes between runs.** The order of the rows is not fixed, and a few ties between transactions are broken at random, so a full run can give slightly different numbers. With 5% of customers contacted, the model reached 43.2% and 42.1% of churners in two February splits, and 40.8% and 40.7% in two March runs. The simple rule gives the same score to many customers, so its results can change by up to half a point.
-- **Late labels.** Knowing who left in February takes 30 more days, so a real system would have to train on an older month.
-- **Assumed costs.** The offer cost, its success rate and the margin are not in the data. They are assumptions, tested across scenarios.
-- **Simple customer value.** It assumes constant retention and measures revenue, not profit.
-- **Filtered data.** No subscription in the file ends after March 2017, so long-term retention cannot be measured well.
-- **Excluded customers.** 11.2% of the February list and 2.4% of the March list did not have an active subscription ending in that month at the cutoff date.
-- **Listening logs.** No recorded use may mean missing logs, not that the customer stopped listening.
-- **Age and gender.** Age is missing for about 65% of customers, and gender was left out on purpose.
+| Notebook | What it does |
+|---|---|
+| [01_explore_data](notebooks/01_explore_data.ipynb) | First version: checks the files and builds the customer table |
+| [02_model](notebooks/02_model.ipynb) | First version: first model and first March test |
+| [03_listening_data](notebooks/03_listening_data.ipynb) | First version: tests if listening data helps |
+| [04_more_months](notebooks/04_more_months.ipynb) | Builds churn labels for more months and compares them with KKBox ([summary](reports/label_checks.md)) |
+| [05_corrected_march](notebooks/05_corrected_march.ipynb) | Corrects the customers in the March test |
+| [06_paying_customers](notebooks/06_paying_customers.ipynb) | Removes customers whose last payment was zero |
+| [07_choose_model](notebooks/07_choose_model.ipynb) | Chooses the settings and the contact rule |
+| [08_final_test](notebooks/08_final_test.ipynb) | Runs the final test |
+| [09_why_december_and_march](notebooks/09_why_december_and_march.ipynb) | Looks for the causes of the December and March results |
 
 ## Run it
 
-The data is not included. It comes from the [KKBox Churn Prediction Challenge](https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge) on Kaggle and is used here for education only.
+The data is not included, because the competition rules do not allow sharing it. I use it for education only.
 
-1. Accept the competition rules and download `train`, `train_v2`, `transactions`, `transactions_v2`, `members_v3` and `user_logs` into `data/`. You need about 45 GB of free space.
+1. Accept the rules of the [KKBox Churn Prediction Challenge](https://www.kaggle.com/competitions/kkbox-churn-prediction-challenge) on Kaggle. Download these files and extract them into `data/`: `train.csv`, `train_v2.csv`, `transactions.csv`, `transactions_v2.csv` and `members_v3.csv`. Notebook 03 and one check in notebook 09 also need `user_logs.csv`, which is very large. With it, you need about 45 GB of free space.
 2. Install the packages:
    ```bash
    python3 -m venv .venv
@@ -94,9 +77,10 @@ The data is not included. It comes from the [KKBox Churn Prediction Challenge](h
    pip install -r requirements.txt
    ```
    On a Mac, LightGBM also needs `brew install libomp`.
-3. Run `notebooks/01_explore_data.ipynb`, then `notebooks/02_model.ipynb`, then `notebooks/03_listening_data.ipynb`. The last part of the second notebook refuses to run the test again while the saved results exist in `reports/`.
+3. Run the notebooks in order. The tests in notebooks 02 and 08 stop on purpose if their results are already saved. To repeat them in your own copy, first remove `reports/test_metrics.csv` and `reports/final_conditions.csv`.
+4. To draw the chart again, run `python scripts/plot_final_results.py`. It reads only totals.
 
-Notebook outputs show only totals and percentages. A check blocks any commit that contains customer data.
+Notebook outputs show only totals. To turn on the check that blocks commits with customer data, run `git config core.hooksPath .githooks`.
 
 ## Licence
 
