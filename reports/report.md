@@ -15,7 +15,7 @@
 - Customers without automatic renewal are 12% of customers and 52% of churners.
 - Customers who were not in the list of the month before are 10% of customers and 44% of churners.
 
-**The model helps to find them.** If we contact 5% of customers each month, about 43,000 people, the model reaches 38% of the churners. A simple rule, based on automatic renewal and cancellations, reaches 24%. A simpler model, logistic regression, reaches 35%. Of the customers the model picks, 38% really leave. The other 62% would have stayed.
+**The model helps to find them.** If we contact 5% of customers each month, about 43,000 people, the model reaches 38% of the churners. A simple rule, based on automatic renewal and cancellations, reaches 24%. A stronger rule, with plan length and payment method, reaches 28%. A simpler model, logistic regression, reaches 35%. Of the customers the model picks, 38% really leave. The other 62% would have stayed.
 
 The model works mostly for customers without automatic renewal: it reaches 63% of their churners, but only 12% of the churners with automatic renewal. It finds almost none of the churners with automatic renewal who were already in the list of the month before (4%), and they are 42% of all churners.
 
@@ -56,7 +56,7 @@ These are estimates, not forecasts.
 ## What could be wrong
 
 - **The assumptions.** The cost, the success of the offer and the margin are my assumptions. They are not in the data.
-- **Unusual months.** After the test, I checked March 2017. The model found only 19% of the churners, and a simpler model found 39%. It found 41% without the customers due on 5 December, who are 0.4% of its training data. This is an explanation, not a new test. The model is not ready for use without a check for months like this.
+- **Unusual months.** After the test, I checked March 2017. The model found only 19% of the churners, and a simpler model found 39%. It found 41% without the customers due on 5 December, who are 0.4% of its training data. This is an explanation, not a new test. A simple check would have found that day, but I wrote it after seeing the problem. The model needs a test on new months before it is used.
 - **Customers left out.** Customers whose last payment was zero are not in these results. In the three months, they were 18% of all churners.
 - **My definition of churn.** It is close to the KKBox definition, but not the same. Some customers who paid late count as churners.
 - **Old data.** It ends in March 2017. Customers and prices may have changed since then.

@@ -162,3 +162,12 @@ A review found weak points in my analysis. These checks look at them. I have alr
 - **The December failure depends on the limit.** With 45 and 60 days, the prediction is within 3% of real churn. The official limit stays at 30 days and the test stays failed.
 
 **One more rule for notebook 12, decided before running it.** I also show the final version without unusual days in the training data. A day is unusual if at least 1,000 customers with the same payment method and type of renewal were due, and their churn was at least 5 times the median of the other days of that month. I chose this rule after seeing 5 December, so it only shows what such a check could do. It does not choose the model.
+
+## 11. What notebook 12 showed (30 December 2026)
+
+- **Simpler changes:** all four passed my rule, but together they found 40.6% of churners from September to November instead of 42.4%. The rule looked only at log loss, so it did not protect what matters most. Leaving out only city and signup channel improved both.
+- **Separate models:** 0.7 points more, below the 1 point I had set. They do not stay.
+- **Stronger simple rule:** 28% over the three test months, against 24% for the simple rule and 38% for LightGBM.
+- **Unusual days:** the check marked only 5 December.
+
+**What I decide:** the model of notebook 08 stays as the official one, and its test stays failed. For a next version, I would leave out city and signup channel, check for unusual days, judge changes by churners found and not only by log loss, and test on months I have not seen.
